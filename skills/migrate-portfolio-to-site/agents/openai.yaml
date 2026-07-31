@@ -1,5 +1,5 @@
 interface:
   display_name: "Portfolio to Site"
   short_description: "Migrate portfolio projects into website-ready content"
-  default_prompt: "Use $migrate-portfolio-to-site to migrate this Behance or Adobe Portfolio project into my website."
+  default_prompt: "Use $migrate-portfolio-to-site to migrate this Behance project, Adobe Portfolio project, or public Behance profile into my website."
   brand_color: "#DB6E3A"

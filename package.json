@@ -1,7 +1,7 @@
 {
   "name": "portfolio-to-site",
-  "version": "0.1.0",
-  "description": "Migrate an owned Behance or Adobe Portfolio project into portable JSON, local media, and a standalone web page.",
+  "version": "0.2.0",
+  "description": "Migrate owned Behance or Adobe Portfolio projects into portable JSON, local media, and standalone web pages.",
   "type": "module",
   "bin": {
     "portfolio-to-site": "./bin/portfolio-to-site.js"

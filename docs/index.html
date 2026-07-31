@@ -3,19 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Migrate a Behance Project to Your Own Site | Portfolio to Site</title>
-  <meta name="description" content="Download a Behance project you own as editable project data, a web page, and local media for your own site.">
+  <title>Migrate Behance Projects to Your Own Site | Portfolio to Site</title>
+  <meta name="description" content="Move one Behance project or a whole public profile you own into local project files for your own site.">
   <meta name="theme-color" content="#f7f4ef">
   <link rel="canonical" href="https://nicordf.github.io/portfolio-to-site/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Portfolio to Site">
-  <meta property="og:description" content="Move a Behance project you own into local files for your own site.">
+  <meta property="og:description" content="Move one Behance project or a whole public profile you own into local files for your own site.">
   <meta property="og:image" content="https://nicordf.github.io/portfolio-to-site/social-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Portfolio to Site">
-  <meta name="twitter:description" content="Move a Behance project you own into local files for your own site.">
+  <meta name="twitter:description" content="Move one Behance project or a whole public profile you own into local files for your own site.">
   <meta name="twitter:image" content="https://nicordf.github.io/portfolio-to-site/social-card.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -143,12 +143,12 @@
           <span>Portfolio to Site</span>
         </a>
         <h1>Migrate your Behance projects into your own site</h1>
-        <p class="hero-copy">Move them one project at a time. Paste a public Behance or Adobe Portfolio link for a project you own or have permission to use, inspect it first, then create a local package you can adapt for your site. The tool does not add or publish the project automatically.</p>
+        <p class="hero-copy">Paste one project link, or the link to your public Behance profile. Check what the tool found, then save each project as local files you can adapt for your site. Nothing is published automatically.</p>
         <div class="actions">
           <a class="button primary" href="https://github.com/nicordf/portfolio-to-site">Get the tool on GitHub</a>
           <a class="button secondary" href="#how">How it works</a>
         </div>
-        <p class="meta">Free · MIT licensed · Node 20+ · One project per run</p>
+        <p class="meta">Free · MIT licensed · Node 20+ · Single project or whole profile</p>
       </div>
     </section>
 
@@ -156,14 +156,14 @@
       <div class="shell">
         <div class="section-head">
           <p class="section-label">How it works</p>
-          <h2>From a public portfolio project to a folder on your computer</h2>
-          <p>The tool saves the supported content and media from one project per run. Choose Keep layout to also save the source CSS and compatible web fonts.</p>
+          <h2>From your Behance profile to folders on your computer</h2>
+          <p>Move one project or your whole public profile. Each project gets its own folder, and a batch can continue where it stopped.</p>
         </div>
         <div class="steps">
           <article class="step">
             <span class="step-number">01</span>
             <h3>Inspect</h3>
-            <p>Add a public project URL. The tool shows the supported content without downloading media or writing files.</p>
+            <p>Add a public project or profile URL. The tool lists what it can import without downloading media or writing files.</p>
           </article>
           <article class="step">
             <span class="step-number">02</span>
@@ -184,7 +184,7 @@
         <div class="output-copy">
           <p class="section-label">What it creates</p>
           <h2>Your portfolio project in three main parts</h2>
-          <p>The standard package includes <code>project.json</code>, an HTML page you can open locally, and a <code>media</code> folder containing the project assets. Choose Keep layout to also save the source CSS and compatible web fonts.</p>
+          <p>Each project includes <code>project.json</code>, an HTML page you can open locally, and a <code>media</code> folder with its assets. A whole-profile import creates one of these folders for every eligible public project and records progress in <code>portfolio-batch.json</code>.</p>
         </div>
         <dl class="file-list">
           <div class="file-row">
@@ -207,8 +207,8 @@
       <div class="shell">
         <div class="section-head">
           <p class="section-label">Setup</p>
-          <h2>Install it, inspect the project, then create the files</h2>
-          <p>Install the tool from GitHub and give it one public project link. Inspect the project first, confirm that you have permission to use its media, and review the dry run before choosing to write the package to a new folder. Keep layout also saves the source CSS and compatible WOFF or WOFF2 font files. It never copies scripts, tracking, or platform interface elements. Adobe Fonts loaded through Typekit are not copied because their self-hosting rights are licensed separately.</p>
+          <h2>Choose one project or your whole public profile</h2>
+          <p>Inspect first, confirm that you have permission to reuse the work, then create the files. A whole-profile import works through the projects one at a time and can resume after an interruption. Keep layout also saves the source CSS and compatible WOFF or WOFF2 font files. Scripts, tracking, and Behance interface elements are never copied.</p>
         </div>
         <div class="commands" aria-label="Portfolio to Site commands">
           <div class="command">
@@ -230,6 +230,16 @@
             <span>Keep layout</span>
             <code>portfolio-to-site import "&lt;project-url&gt;" --confirm-rights --preserve-layout --write --out "./case-study"</code>
             <button class="copy-button" type="button" data-copy='portfolio-to-site import "&lt;project-url&gt;" --confirm-rights --preserve-layout --write --out "./case-study"'>Copy</button>
+          </div>
+          <div class="command">
+            <span>Check profile</span>
+            <code>portfolio-to-site profile inspect "&lt;behance-profile-url&gt;"</code>
+            <button class="copy-button" type="button" data-copy='portfolio-to-site profile inspect "&lt;behance-profile-url&gt;"'>Copy</button>
+          </div>
+          <div class="command">
+            <span>Move profile</span>
+            <code>portfolio-to-site profile import "&lt;behance-profile-url&gt;" --confirm-rights --write --out "./portfolio"</code>
+            <button class="copy-button" type="button" data-copy='portfolio-to-site profile import "&lt;behance-profile-url&gt;" --confirm-rights --write --out "./portfolio"'>Copy</button>
           </div>
         </div>
       </div>
