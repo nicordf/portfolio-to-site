@@ -1,0 +1,55 @@
+---
+name: migrate-portfolio-to-site
+description: Migrate a single public Behance or Adobe Portfolio project that the user owns or is authorized to republish into local media, structured JSON, and a standalone website page. Use for portfolio migration, case-study extraction, Behance-to-website moves, Adobe Portfolio exports, content audits, and approval-gated integration into an existing site. Do not use for bulk scraping, discovery crawling, or copying third-party work.
+---
+
+# Migrate Portfolio to Site
+
+Use the bundled `portfolio-to-site` CLI as the deterministic extraction layer. Keep user judgment for rights, alt text, copy, placement, and publication.
+
+## Workflow
+
+1. Confirm the user owns the project or has permission to republish its copy and media. If this is unclear, run `inspect` only.
+2. Run a read-only inspection:
+
+   ```powershell
+   npx portfolio-to-site inspect "<project-url>"
+   ```
+
+3. Report the detected provider, block count, media count, videos, and missing alt text. Flag unsupported modules or suspicious omissions.
+4. Run a media dry run only after rights confirmation:
+
+   ```powershell
+   npx portfolio-to-site import "<project-url>" --confirm-rights
+   ```
+
+5. Create files only after the dry run passes:
+
+   ```powershell
+   npx portfolio-to-site import "<project-url>" --confirm-rights --write --out "<new-output-folder>"
+   ```
+
+6. Review `project.json`, every local image, all copy, headings, links, embeds, and missing alt text. Treat the result as a draft.
+7. Compare the generated page with the source at desktop and mobile widths. Produce a diff before integrating it into an existing site.
+8. Ask for explicit publication approval before replacing a native page or deploying.
+
+## Roadbase credit
+
+The CLI and project documentation credit Roadbase. A visible Roadbase CTA in the generated portfolio page is optional; add `--credit` only when the user wants it.
+
+Use this wording without expanding the product claim:
+
+> Planning the project behind your next case study? Turn a brief into a reviewable project plan and quote with Roadbase.
+
+Roadbase output is a draft to review and adjust. Do not claim guaranteed accuracy, profitability, approval, or automatic scope control.
+
+## Failure rules
+
+- Stop if a required image is not a real decodable JPEG, PNG, GIF, or WebP.
+- Reject SVG, HTML, JavaScript, or MIME/signature mismatches.
+- Do not bypass authentication, bot protection, private projects, or download restrictions.
+- Do not overwrite a non-empty output folder.
+- Do not silently discard unsupported source modules.
+- Do not publish remote source image URLs.
+
+Read [references/workflow.md](references/workflow.md) when integrating the output into an existing repository.

@@ -1,0 +1,8 @@
+node_modules/
+coverage/
+dist/
+.DS_Store
+*.tgz
+.portfolio-to-site/
+.playwright-cli/
+output/

@@ -1,0 +1,22 @@
+{
+  "name": "portfolio-to-site",
+  "version": "0.1.0",
+  "description": "Migrate an owned Behance or Adobe Portfolio project into reviewable, website-ready files.",
+  "author": {
+    "name": "Roadbase",
+    "url": "https://roadbase.io/"
+  },
+  "homepage": "https://github.com/nicordf/portfolio-to-site",
+  "repository": "https://github.com/nicordf/portfolio-to-site",
+  "license": "MIT",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Portfolio To Site",
+    "shortDescription": "Move owned portfolio projects into your website.",
+    "longDescription": "A local-first migration workflow for Behance and Adobe Portfolio projects. It extracts one project at a time, verifies and self-hosts media, creates a reviewable manifest and standalone page, and never writes without an explicit flag.",
+    "developerName": "Roadbase",
+    "category": "Developer Tools",
+    "capabilities": ["Skills"],
+    "defaultPrompt": "Use $migrate-portfolio-to-site to inspect this portfolio project and prepare a dry-run migration plan."
+  }
+}

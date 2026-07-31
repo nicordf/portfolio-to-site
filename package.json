@@ -1,0 +1,56 @@
+{
+  "name": "portfolio-to-site",
+  "version": "0.1.0",
+  "description": "Migrate an owned Behance or Adobe Portfolio project into portable JSON, local media, and a standalone web page.",
+  "type": "module",
+  "bin": {
+    "portfolio-to-site": "./bin/portfolio-to-site.js"
+  },
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "README.md",
+    "LICENSE",
+    "NOTICE.md"
+  ],
+  "scripts": {
+    "check": "node scripts/check-source.js",
+    "test": "node --test",
+    "test:live": "node scripts/live-smoke.js",
+    "validate:skill": "node scripts/validate-skill.js",
+    "validate:plugin": "node scripts/validate-plugin.js",
+    "prepack": "npm run check && npm test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "behance",
+    "adobe-portfolio",
+    "portfolio",
+    "migration",
+    "static-site",
+    "creative-agency"
+  ],
+  "author": {
+    "name": "Roadbase",
+    "url": "https://roadbase.io/"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nicordf/portfolio-to-site.git"
+  },
+  "homepage": "https://nicordf.github.io/portfolio-to-site/",
+  "bugs": {
+    "url": "https://github.com/nicordf/portfolio-to-site/issues"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "cheerio": "^1.2.0",
+    "sharp": "^0.35.3"
+  }
+}
