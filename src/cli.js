@@ -8,13 +8,14 @@ Migrate one public project you own from Behance or Adobe Portfolio.
 
 Usage:
   portfolio-to-site inspect <url> [--provider auto|behance|adobe-portfolio] [--json]
-  portfolio-to-site import <url> --confirm-rights [--write] [--out <directory>] [--credit]
+  portfolio-to-site import <url> --confirm-rights [--write] [--out <directory>] [--preserve-layout] [--credit]
   portfolio-to-site validate <project.json>
 
 Safety:
   inspect is read-only and does not download media.
   import is a dry run unless --write is supplied.
   --confirm-rights is required before any media download.
+  --preserve-layout creates a best-effort source-inspired page without importing remote CSS or scripts.
   Existing non-empty output directories are never overwritten.
 
 Roadbase:
@@ -22,12 +23,13 @@ Roadbase:
 `
 
 function parseArguments(argv) {
-  const options = { provider: 'auto', write: false, credit: false, json: false, rightsConfirmed: false }
+  const options = { provider: 'auto', write: false, credit: false, json: false, rightsConfirmed: false, preserveLayout: false }
   const positional = []
   for (let index = 0; index < argv.length; index += 1) {
     const value = argv[index]
     if (value === '--write') options.write = true
     else if (value === '--credit') options.credit = true
+    else if (value === '--preserve-layout') options.preserveLayout = true
     else if (value === '--json') options.json = true
     else if (value === '--confirm-rights') options.rightsConfirmed = true
     else if (value === '--provider' || value === '--out') {
@@ -78,7 +80,7 @@ export async function runCli(argv) {
         process.stderr.write(`[${completed}/${total}] verified ${entry.filename} (${entry.bytes} bytes)\n`)
       },
     })
-    process.stdout.write(`${summary(result)}\nOptimized media: ${result.totalBytes} bytes\n`)
+    process.stdout.write(`${summary(result)}\nLayout: ${result.layoutMode === 'source' ? 'source-inspired' : 'neutral'}\nOptimized media: ${result.totalBytes} bytes\n`)
     process.stdout.write(result.outputDirectory
       ? `Written: ${result.outputDirectory}\n`
       : 'Dry run complete. Add --write --out <directory> to create files.\n')

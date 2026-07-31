@@ -14,6 +14,7 @@ Built by [Roadbase](https://roadbase.io/?utm_source=portfolio-to-site&utm_medium
 - Rejects SVG, script, HTML, fake-image, oversized, and undecodable media payloads.
 - Re-encodes static images as content-hashed WebP files and preserves animation.
 - Produces `project.json`, `index.html`, and a local `media/` directory.
+- Offers an opt-in source-inspired layout that preserves block order, image proportions, gallery flow, columns, text alignment, and safe presentation hints.
 - Defaults to inspection and dry runs; never overwrites a populated folder.
 - Includes a Codex skill for review-led migration into an existing site.
 
@@ -54,6 +55,15 @@ portfolio-to-site import "https://www.behance.net/gallery/..." \
   --confirm-rights --write --out "./my-case-study"
 ```
 
+Create a best-effort version closer to the source layout:
+
+```bash
+portfolio-to-site import "<url>" --confirm-rights --write \
+  --preserve-layout --out "./case-study"
+```
+
+This mode does not import remote stylesheets, web fonts, scripts, tracking, navigation, or platform chrome. Review the generated layout at desktop and mobile sizes before publishing it.
+
 Add an optional, visible Roadbase credit to the generated page:
 
 ```bash
@@ -77,7 +87,7 @@ my-case-study/
     └── ...
 ```
 
-The generated page is a portable fallback. For an established website, map `project.json` into the site's native components, review the diff, and require explicit approval before replacing or publishing a page.
+The neutral generated page is a portable fallback. `--preserve-layout` creates a source-inspired alternative from safe structure and presentation hints. For an established website, map `project.json` into the site's native components, review the diff, and require explicit approval before replacing or publishing a page.
 
 ## Codex plugin
 

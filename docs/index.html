@@ -188,8 +188,8 @@
       <div class="shell output-layout">
         <div class="output-copy">
           <p class="section-label">What it creates</p>
-          <h2>A starting package, not a finished site.</h2>
-          <p>The output is deliberately simple. It gives you the project content and media in a form you can inspect and map to your own design system.</p>
+          <h2>Start clean, or keep more of the source layout.</h2>
+          <p>The default output is deliberately plain. Add the optional layout flag for a best-effort version that follows the source structure and safe style hints more closely.</p>
         </div>
         <dl class="file-list">
           <div class="file-row">
@@ -212,8 +212,8 @@
       <div class="shell">
         <div class="section-head">
           <p class="section-label">Setup</p>
-          <h2>Inspect first. Import when you are ready.</h2>
-          <p>Install it from GitHub, then use the inspection command before creating files.</p>
+          <h2>Inspect first. Choose the layout when you import.</h2>
+          <p>Install it from GitHub, inspect the project, then choose the neutral default or a source-inspired layout.</p>
         </div>
         <div class="commands" aria-label="Portfolio to Site commands">
           <div class="command">
@@ -231,6 +231,11 @@
             <code>portfolio-to-site import "&lt;project-url&gt;" --confirm-rights --write --out "./case-study"</code>
             <button class="copy-button" type="button" data-copy='portfolio-to-site import "&lt;project-url&gt;" --confirm-rights --write --out "./case-study"'>Copy</button>
           </div>
+          <div class="command">
+            <span>Keep layout</span>
+            <code>portfolio-to-site import "&lt;project-url&gt;" --confirm-rights --preserve-layout --write --out "./case-study"</code>
+            <button class="copy-button" type="button" data-copy='portfolio-to-site import "&lt;project-url&gt;" --confirm-rights --preserve-layout --write --out "./case-study"'>Copy</button>
+          </div>
         </div>
       </div>
     </section>
@@ -243,7 +248,7 @@
           <p>The tool removes some mechanical work. It leaves the design and publishing decisions with you.</p>
         </div>
         <ul class="review-list">
-          <li>It does not copy the original layout or crawl a full profile.</li>
+          <li>The optional layout mode is best effort. It does not import remote CSS, fonts, scripts, tracking, navigation, or platform chrome.</li>
           <li>It does not connect to your CMS or publish a live page.</li>
           <li>Review the copy, images, alt text, links, responsive layout, and usage rights.</li>
         </ul>

@@ -23,15 +23,21 @@ Use the bundled `portfolio-to-site` CLI as the deterministic extraction layer. K
    npx portfolio-to-site import "<project-url>" --confirm-rights
    ```
 
-5. Create files only after the dry run passes:
+5. Choose the output treatment:
+   - Use the neutral default for a clean portable fallback.
+   - Add `--preserve-layout` when the user wants a best-effort version based on the source block geometry, image proportions, columns, text alignment, and safe inline presentation hints.
+
+   The source-inspired mode never imports remote stylesheets, web fonts, scripts, tracking, navigation, or platform chrome.
+
+6. Create files only after the dry run passes:
 
    ```powershell
    npx portfolio-to-site import "<project-url>" --confirm-rights --write --out "<new-output-folder>"
    ```
 
-6. Review `project.json`, every local image, all copy, headings, links, embeds, and missing alt text. Treat the result as a draft.
-7. Compare the generated page with the source at desktop and mobile widths. Produce a diff before integrating it into an existing site.
-8. Ask for explicit publication approval before replacing a native page or deploying.
+7. Review `project.json`, every local image, all copy, headings, links, embeds, and missing alt text. Treat the result as a draft.
+8. Compare the generated page with the source at desktop and mobile widths. Produce a diff before integrating it into an existing site.
+9. Ask for explicit publication approval before replacing a native page or deploying.
 
 ## Roadbase credit
 

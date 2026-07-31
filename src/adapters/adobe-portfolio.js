@@ -1,20 +1,23 @@
 import * as cheerio from 'cheerio'
 import { createProjectDocument } from '../schema.js'
 import { normalizeWhitespace } from '../utils.js'
+import { extractPagePresentation } from '../presentation.js'
 import {
   imageFromElement,
   pageMetadata,
   richTextBlock,
   videoBlock,
+  withPresentation,
 } from './shared.js'
 
 function parseModule($, moduleElement) {
   const module = $(moduleElement)
+  const present = block => withPresentation($, moduleElement, block)
 
   if (module.hasClass('project-module-image')) {
     const imageElement = module.find('img.e2e-site-project-module-image, img').first().get(0)
     if (!imageElement) throw new Error('Image module has no image element.')
-    return { type: 'image', image: imageFromElement($, imageElement) }
+    return present({ type: 'image', image: imageFromElement($, imageElement) })
   }
 
   if (module.hasClass('project-module-media_collection')) {
@@ -27,17 +30,17 @@ function parseModule($, moduleElement) {
       })
     })
     if (!images.length) throw new Error('Media collection module has no images.')
-    return { type: 'gallery', images }
+    return present({ type: 'gallery', images })
   }
 
   if (module.hasClass('project-module-text')) {
-    return richTextBlock($, module.find('.rich-text, .main-text').first())
+    return present(richTextBlock($, module.find('.rich-text, .main-text').first()))
   }
 
   if (module.hasClass('project-module-embed')) {
     const iframe = module.find('iframe').first().get(0)
     if (!iframe) throw new Error('Embed module has no iframe.')
-    return videoBlock($, iframe)
+    return present(videoBlock($, iframe))
   }
 
   if (module.hasClass('project-module-tree')) {
@@ -45,7 +48,7 @@ function parseModule($, moduleElement) {
       $(wrapper).find('.project-module').toArray().map(child => parseModule($, child)).filter(Boolean),
     ).filter(column => column.length)
     if (!columns.length) throw new Error('Column module has no supported child content.')
-    return { type: 'columns', columns }
+    return present({ type: 'columns', columns })
   }
 
   const className = module.attr('class') || '(no class)'
@@ -75,6 +78,7 @@ export function parseAdobePortfolio(html, url, options = {}) {
     creators: [],
     categories: [],
     blocks,
+    presentation: extractPagePresentation($),
     provider: 'adobe-portfolio',
     url,
     rightsConfirmed: options.rightsConfirmed,

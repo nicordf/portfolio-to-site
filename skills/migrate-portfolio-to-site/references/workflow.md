@@ -19,4 +19,4 @@ Use `project.json` as an evidence and review artifact, not as unquestioned sourc
 5. Run the site's build, internal-link checks, structured-data checks, and desktop/mobile browser review.
 6. Require explicit approval before replacing or publishing an existing project page.
 
-The generated `index.html` is portable fallback output. Prefer the site's native components when integrating into a maintained website.
+The default generated `index.html` is portable fallback output. The optional `--preserve-layout` version uses safe source structure and presentation hints, but still requires a side-by-side review. Prefer the site's native components when integrating into a maintained website.
