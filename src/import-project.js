@@ -6,9 +6,26 @@ import { parseSource } from './adapters/index.js'
 import { prepareMedia } from './media.js'
 import { renderStandalonePage } from './render.js'
 import { countContent, validateProjectDocument } from './schema.js'
+import { prepareStyleAssets } from './styles.js'
 
-function publicManifest(document, entries = []) {
-  return { ...document, media: entries.map(({ buffer: _buffer, ...entry }) => entry) }
+function withoutBuffer(entry) {
+  if (!entry) return null
+  const { buffer: _buffer, ...publicEntry } = entry
+  return publicEntry
+}
+
+function publicManifest(document, entries = [], styleAssets = null) {
+  return {
+    ...document,
+    media: entries.map(withoutBuffer),
+    ...(styleAssets?.cssEntry ? {
+      styles: {
+        stylesheet: withoutBuffer(styleAssets.cssEntry),
+        fonts: styleAssets.fontEntries.map(withoutBuffer),
+        warnings: styleAssets.warnings,
+      },
+    } : {}),
+  }
 }
 
 async function assertOutputAvailable(outputDirectory) {
@@ -64,25 +81,36 @@ export async function importProject(url, options = {}) {
   if (preparedErrors.length) throw new Error(`Prepared project is invalid:\n- ${preparedErrors.join('\n- ')}`)
 
   const preserveLayout = Boolean(options.preserveLayout)
+  const styleAssets = preserveLayout
+    ? await prepareStyleAssets(html, finalUrl, { retainBuffers: Boolean(options.write) })
+    : null
   const htmlOutput = renderStandalonePage(prepared.document, {
     credit: Boolean(options.credit),
     preserveLayout,
+    sourceStylesheet: styleAssets?.cssEntry?.path,
   })
-  const manifest = publicManifest(prepared.document, prepared.entries)
+  const manifest = publicManifest(prepared.document, prepared.entries, styleAssets)
   let outputDirectory = null
   if (options.write) {
     outputDirectory = await writeProject(
       options.outputDirectory || './portfolio-project',
       htmlOutput,
       manifest,
-      prepared.entries,
+      [...prepared.entries, ...(styleAssets?.entries || [])],
     )
   }
   return {
     document: prepared.document,
     manifest,
     counts: countContent(prepared.document.blocks),
-    totalBytes: prepared.totalBytes,
+    totalBytes: prepared.totalBytes + (styleAssets?.totalBytes || 0),
+    imageBytes: prepared.totalBytes,
+    styleBytes: styleAssets?.totalBytes || 0,
+    styleSummary: styleAssets ? {
+      stylesheets: styleAssets.stylesheetCount,
+      fonts: styleAssets.fontCount,
+      warnings: styleAssets.warnings,
+    } : null,
     layoutMode: preserveLayout ? 'source' : 'neutral',
     outputDirectory,
     html: options.write ? undefined : htmlOutput,

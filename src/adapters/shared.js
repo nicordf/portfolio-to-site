@@ -1,6 +1,6 @@
 import { MAX_IMAGE_WIDTH } from '../constants.js'
 import { sanitizeRichText } from '../sanitize.js'
-import { extractPresentation } from '../presentation.js'
+import { extractPresentation, safeSourceClasses } from '../presentation.js'
 import {
   isHttpUrl,
   normalizeWhitespace,
@@ -49,9 +49,15 @@ export function richTextBlock($, element) {
 export function withPresentation($, element, block) {
   if (!block) return block
   const presentation = extractPresentation($, element)
-  return presentation
-    ? { ...block, presentation: { ...(block.presentation || {}), ...presentation } }
-    : block
+  const sourceClasses = [...new Set([
+    ...(block.sourceClasses || []),
+    ...safeSourceClasses($(element).attr('class')),
+  ])]
+  return {
+    ...block,
+    ...(presentation ? { presentation: { ...(block.presentation || {}), ...presentation } } : {}),
+    ...(sourceClasses.length ? { sourceClasses } : {}),
+  }
 }
 
 export function normalizeEmbedUrl(source) {

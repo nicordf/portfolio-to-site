@@ -51,6 +51,7 @@ test('renders an opt-in source-inspired layout from safe presentation hints', ()
     blocks: [
       {
         type: 'gallery',
+        sourceClasses: ['project-module', 'project-module-gallery'],
         presentation: { backgroundColor: '#202020' },
         images: [
           { src: './media/wide.webp', alt: 'Wide image', width: 1600, height: 800 },
@@ -64,15 +65,18 @@ test('renders an opt-in source-inspired layout from safe presentation hints', ()
         presentation: { textAlign: 'right', color: '#eeeeee' },
       },
     ],
-  }, { preserveLayout: true })
+  }, { preserveLayout: true, sourceStylesheet: './media/source.css' })
   const $ = load(html)
   assert.match(html, /class="source-layout" data-layout="source"/)
   assert.match(html, /--source-bg:#121212/)
   assert.match(html, /source-gallery/)
   assert.match(html, /--media-ratio:2\.000/)
   assert.match(html, /--media-ratio:0\.667/)
-  assert.match(html, /--block-align:right/)
-  assert.doesNotMatch(html, /<link[^>]+stylesheet|javascript:/)
+  assert.match(html, /text-align:right/)
+  assert.match(html, /<link rel="stylesheet" href="\.\/media\/source\.css">/)
+  assert.match(html, /project-module-gallery/)
+  assert.match(html, /class="source-canvas/)
+  assert.doesNotMatch(html, /javascript:/)
   assert.equal($('.hero').children('div').length, 1)
 })
 
@@ -82,9 +86,12 @@ test('sanitizes presentation hints supplied through a manifest', () => {
     presentation: { backgroundColor: 'url(javascript:alert(1))', titleAlignment: 'sideways' },
     blocks: [{
       type: 'richText', html: '<p>Safe.</p>', text: 'Safe.',
+      sourceClasses: ['project-module', '"><script>alert(1)</script>'],
       presentation: { color: 'expression(alert(1))', textAlign: 'center' },
     }],
-  }, { preserveLayout: true })
+  }, { preserveLayout: true, sourceStylesheet: 'javascript:alert(1)' })
   assert.doesNotMatch(html, /javascript:|expression\(/)
-  assert.match(html, /--block-align:center/)
+  assert.match(html, /text-align:center/)
+  assert.match(html, /project-module/)
+  assert.doesNotMatch(html, /<link rel="stylesheet"/)
 })

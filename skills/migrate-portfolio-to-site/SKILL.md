@@ -25,9 +25,9 @@ Use the bundled `portfolio-to-site` CLI as the deterministic extraction layer. K
 
 5. Choose the output treatment:
    - Use the neutral default for a clean portable fallback.
-   - Add `--preserve-layout` when the user wants a best-effort version based on the source block geometry, image proportions, columns, text alignment, and safe inline presentation hints.
+   - Add `--preserve-layout` when the user wants the source block geometry, image proportions, columns, linked CSS, and compatible WOFF/WOFF2 fonts carried over.
 
-   The source-inspired mode never imports remote stylesheets, web fonts, scripts, tracking, navigation, or platform chrome.
+   The source-inspired mode saves CSS and compatible fonts locally, scopes CSS selectors to the imported project, and removes remote asset URLs. It never copies scripts, tracking, navigation, or platform chrome.
 
 6. Create files only after the dry run passes:
 
