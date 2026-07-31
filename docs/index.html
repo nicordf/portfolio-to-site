@@ -3,19 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Portfolio to Local Files | Package One Portfolio Project for Your Site</title>
-  <meta name="description" content="Inspect and package one public Behance or Adobe Portfolio project into local files you can review and adapt for a website you own.">
+  <title>Migrate a Behance Project to Your Own Site | Portfolio to Site</title>
+  <meta name="description" content="Download a Behance project you own as editable project data, a web page, and local media for your own site.">
   <meta name="theme-color" content="#f7f4ef">
   <link rel="canonical" href="https://nicordf.github.io/portfolio-to-site/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Portfolio to Site">
-  <meta property="og:description" content="Turn one public portfolio project into local files you can review and adapt.">
+  <meta property="og:description" content="Move a Behance project you own into local files for your own site.">
   <meta property="og:image" content="https://nicordf.github.io/portfolio-to-site/social-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Portfolio to Site">
-  <meta name="twitter:description" content="Turn one public portfolio project into local files you can review and adapt.">
+  <meta name="twitter:description" content="Move a Behance project you own into local files for your own site.">
   <meta name="twitter:image" content="https://nicordf.github.io/portfolio-to-site/social-card.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -49,13 +49,13 @@
     .shell { width: min(calc(100% - 40px), var(--content)); margin-inline: auto; }
 
     .site-header { min-height: 68px; display: flex; align-items: center; border-bottom: 1px solid var(--line); }
-    .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .header-inner { display: flex; align-items: center; justify-content: flex-end; gap: 24px; }
     .brand { min-height: 44px; display: inline-flex; align-items: center; gap: 10px; color: var(--ink); font-size: 14px; font-weight: 800; text-decoration: none; }
     .brand svg { width: 30px; height: 30px; }
     .header-link { min-height: 44px; display: inline-flex; align-items: center; font-size: 13px; font-weight: 700; text-underline-offset: 5px; }
 
     .hero { padding: clamp(82px,12vw,150px) 0 clamp(72px,10vw,124px); }
-    .kicker { margin-bottom: 22px; color: var(--coral-dark); font: 600 12px/1.4 "JetBrains Mono", monospace; text-transform: uppercase; letter-spacing: .04em; }
+    .hero-brand { width: fit-content; margin-bottom: 24px; }
     h1 { max-width: 850px; margin-bottom: 30px; font-size: clamp(48px,7.3vw,82px); line-height: .98; letter-spacing: -.035em; }
     h1 em { font-family: "PT Serif", Georgia, serif; font-weight: 400; }
     .hero-copy { max-width: 660px; margin-bottom: 34px; color: var(--muted); font-size: clamp(18px,2vw,21px); line-height: 1.55; }
@@ -96,10 +96,6 @@
     .copy-button { min-width: 68px; min-height: 44px; border: 1px solid rgba(255,255,255,.3); background: transparent; color: #f7f4ef; font: 600 11px/1 "Archivo", sans-serif; cursor: pointer; }
     .copy-button:hover { border-color: var(--peach); color: var(--peach); }
 
-    .review-list { max-width: var(--narrow); margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
-    .review-list li { position: relative; padding: 18px 0 18px 28px; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 15px; }
-    .review-list li::before { content: "—"; position: absolute; left: 0; color: var(--coral-dark); }
-
     .site-footer { padding: 54px 0; border-top: 1px solid var(--line); background: #f1ebe3; }
     .footer-inner { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 40px; align-items: center; }
     .footer-copy strong { display: block; margin-bottom: 8px; font-size: 18px; }
@@ -131,14 +127,6 @@
 
   <header class="site-header">
     <div class="shell header-inner">
-      <a class="brand" href="#top" aria-label="Portfolio to Site home">
-        <svg viewBox="0 0 48 48" aria-hidden="true">
-          <rect x="3" y="7" width="24" height="18" rx="5" fill="#ffbe9e"/>
-          <rect x="22" y="23" width="24" height="18" rx="5" fill="#ffbe9e" opacity=".65"/>
-          <path d="M24 16h10v9" fill="none" stroke="#111113" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-        <span>Portfolio to Site</span>
-      </a>
       <a class="header-link" href="https://github.com/nicordf/portfolio-to-site">View on GitHub</a>
     </div>
   </header>
@@ -146,9 +134,16 @@
   <main id="main">
     <section class="hero" id="top">
       <div class="shell">
-        <p class="kicker">A small companion tool by Roadbase</p>
-        <h1>Bring one portfolio project into <em>your own site.</em></h1>
-        <p class="hero-copy">Give it a public Behance or Adobe Portfolio project you own. It shows you what it can read, then creates a local folder you can review and adapt.</p>
+        <a class="brand hero-brand" href="#top" aria-label="Portfolio to Site home">
+          <svg viewBox="0 0 48 48" aria-hidden="true">
+            <rect x="3" y="7" width="24" height="18" rx="5" fill="#ffbe9e"/>
+            <rect x="22" y="23" width="24" height="18" rx="5" fill="#ffbe9e" opacity=".65"/>
+            <path d="M24 16h10v9" fill="none" stroke="#111113" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Portfolio to Site</span>
+        </a>
+        <h1>Migrate your Behance projects into your own site</h1>
+        <p class="hero-copy">Move them one project at a time. Paste a public Behance or Adobe Portfolio link for a project you own or have permission to use, inspect it first, then create a local package you can adapt for your site. The tool does not add or publish the project automatically.</p>
         <div class="actions">
           <a class="button primary" href="https://github.com/nicordf/portfolio-to-site">Get the tool on GitHub</a>
           <a class="button secondary" href="#how">How it works</a>
@@ -161,8 +156,8 @@
       <div class="shell">
         <div class="section-head">
           <p class="section-label">How it works</p>
-          <h2>From a public project to local files.</h2>
-          <p>It works one project at a time. Nothing is published for you.</p>
+          <h2>From a public portfolio project to a folder on your computer</h2>
+          <p>The tool saves the supported content and media from one project per run. Choose Keep layout to also save the source CSS and compatible web fonts.</p>
         </div>
         <div class="steps">
           <article class="step">
@@ -188,8 +183,8 @@
       <div class="shell output-layout">
         <div class="output-copy">
           <p class="section-label">What it creates</p>
-          <h2>Start clean, or keep more of the source layout.</h2>
-          <p>The default output is deliberately plain. Add the optional layout flag for a best-effort version that follows the source structure and safe style hints more closely.</p>
+          <h2>Your portfolio project in three main parts</h2>
+          <p>The standard package includes <code>project.json</code>, an HTML page you can open locally, and a <code>media</code> folder containing the project assets. Choose Keep layout to also save the source CSS and compatible web fonts.</p>
         </div>
         <dl class="file-list">
           <div class="file-row">
@@ -202,7 +197,7 @@
           </div>
           <div class="file-row">
             <dt>media/</dt>
-            <dd>Local copies of the supported project media.</dd>
+            <dd>Local images, plus source CSS and compatible web fonts when you keep the layout.</dd>
           </div>
         </dl>
       </div>
@@ -212,8 +207,8 @@
       <div class="shell">
         <div class="section-head">
           <p class="section-label">Setup</p>
-          <h2>Inspect first. Choose the layout when you import.</h2>
-          <p>Install it from GitHub, inspect the project, then choose the neutral default or a source-inspired layout.</p>
+          <h2>Install it, inspect the project, then create the files</h2>
+          <p>Install the tool from GitHub and give it one public project link. Inspect the project first, confirm that you have permission to use its media, and review the dry run before choosing to write the package to a new folder. Keep layout also saves the source CSS and compatible WOFF or WOFF2 font files. It never copies scripts, tracking, or platform interface elements. Adobe Fonts loaded through Typekit are not copied because their self-hosting rights are licensed separately.</p>
         </div>
         <div class="commands" aria-label="Portfolio to Site commands">
           <div class="command">
@@ -240,20 +235,6 @@
       </div>
     </section>
 
-    <section class="section" id="boundaries">
-      <div class="shell">
-        <div class="section-head">
-          <p class="section-label">Before you publish</p>
-          <h2>You still shape the final case study.</h2>
-          <p>The tool removes some mechanical work. It leaves the design and publishing decisions with you.</p>
-        </div>
-        <ul class="review-list">
-          <li>The optional layout mode is best effort. It does not import remote CSS, fonts, scripts, tracking, navigation, or platform chrome.</li>
-          <li>It does not connect to your CMS or publish a live page.</li>
-          <li>Review the copy, images, alt text, links, responsive layout, and usage rights.</li>
-        </ul>
-      </div>
-    </section>
   </main>
 
   <footer class="site-footer">
@@ -262,7 +243,7 @@
         <strong>Built by Roadbase.</strong>
         <p>Roadbase helps creative freelancers and agencies turn briefs into reviewable project plans and quotes.</p>
       </div>
-      <a class="footer-link" href="https://roadbase.io/?utm_source=portfolio-to-site&amp;utm_medium=project-site&amp;utm_campaign=portfolio-migration">Visit Roadbase →</a>
+      <a class="footer-link" href="https://roadbase.io/?utm_source=portfolio-to-site&amp;utm_medium=project-site&amp;utm_campaign=portfolio-migration">Start, for free, today →</a>
     </div>
   </footer>
 

@@ -14,8 +14,8 @@ Usage:
 Safety:
   inspect is read-only and does not download media.
   import is a dry run unless --write is supplied.
-  --confirm-rights is required before any media download.
-  --preserve-layout creates a best-effort source-inspired page without importing remote CSS or scripts.
+  --confirm-rights is required before any project media, CSS, or font download.
+  --preserve-layout saves linked CSS and compatible WOFF/WOFF2 fonts locally; scripts are never imported.
   Existing non-empty output directories are never overwritten.
 
 Roadbase:
@@ -80,7 +80,11 @@ export async function runCli(argv) {
         process.stderr.write(`[${completed}/${total}] verified ${entry.filename} (${entry.bytes} bytes)\n`)
       },
     })
-    process.stdout.write(`${summary(result)}\nLayout: ${result.layoutMode === 'source' ? 'source-inspired' : 'neutral'}\nOptimized media: ${result.totalBytes} bytes\n`)
+    process.stdout.write(`${summary(result)}\nLayout: ${result.layoutMode === 'source' ? 'source-inspired' : 'neutral'}\nOptimized media: ${result.imageBytes} bytes\n`)
+    if (result.styleSummary) {
+      process.stdout.write(`Source styles: ${result.styleSummary.stylesheets} stylesheet(s), ${result.styleSummary.fonts} font(s), ${result.styleBytes} bytes\n`)
+      for (const warning of result.styleSummary.warnings) process.stderr.write(`Style warning: ${warning}\n`)
+    }
     process.stdout.write(result.outputDirectory
       ? `Written: ${result.outputDirectory}\n`
       : 'Dry run complete. Add --write --out <directory> to create files.\n')

@@ -16,6 +16,7 @@ test('parses an Adobe Portfolio project', () => {
     titleAlignment: 'center',
   })
   assert.deepEqual(result.blocks[1].presentation, { color: '#eeeeee', textAlign: 'right' })
+  assert.deepEqual(result.blocks[0].sourceClasses, ['project-module', 'project-module-image'])
 })
 
 test('parses a Behance project and JSON-LD', () => {

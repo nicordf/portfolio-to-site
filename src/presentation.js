@@ -2,6 +2,7 @@ import { normalizeWhitespace } from './utils.js'
 
 const allowedAlignments = new Set(['left', 'center', 'right', 'justify'])
 const allowedNamedColors = new Set(['black', 'white', 'transparent'])
+const safeClassName = /^[a-z_][a-z0-9_-]{0,63}$/i
 
 function styleDeclarations(value) {
   const declarations = new Map()
@@ -30,6 +31,11 @@ export function safeCssColor(value) {
 export function safeTextAlignment(value) {
   const normalized = normalizeWhitespace(value).toLowerCase()
   return allowedAlignments.has(normalized) ? normalized : ''
+}
+
+export function safeSourceClasses(value) {
+  const classes = Array.isArray(value) ? value : String(value || '').split(/\s+/)
+  return [...new Set(classes.map(item => String(item).trim()).filter(item => safeClassName.test(item)))].slice(0, 16)
 }
 
 export function extractPresentation($, element) {
@@ -65,6 +71,7 @@ export function extractPagePresentation($) {
     ...(body.color ? { color: body.color } : {}),
     ...(body.fontCategory ? { fontCategory: body.fontCategory } : {}),
     ...(header.textAlign || body.textAlign ? { titleAlignment: header.textAlign || body.textAlign } : {}),
+    ...(safeSourceClasses($('body').first().attr('class')).length ? { bodyClasses: safeSourceClasses($('body').first().attr('class')) } : {}),
   }
   return Object.keys(presentation).length ? presentation : undefined
 }
