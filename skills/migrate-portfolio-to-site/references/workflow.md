@@ -9,6 +9,7 @@ Use `project.json` as an evidence and review artifact, not as unquestioned sourc
 - Review the title, description, creator names, links, video embeds, and content order.
 - Add useful alt text where `needsAltReview` is true.
 - Confirm every media file decodes locally and has no unexpected embedded text or stale branding.
+- For a profile batch, review `portfolio-batch.json`, every skipped-project reason, and every failed project before integration.
 
 ## Existing-site integration
 
