@@ -1,11 +1,13 @@
 import * as cheerio from 'cheerio'
 import { createProjectDocument } from '../schema.js'
 import { normalizeWhitespace } from '../utils.js'
+import { extractPagePresentation } from '../presentation.js'
 import {
   imageFromElement,
   pageMetadata,
   richTextBlock,
   videoBlock,
+  withPresentation,
 } from './shared.js'
 
 function parseJsonLd($) {
@@ -39,12 +41,13 @@ function uniqueImages(images) {
 
 function parseSection($, sectionElement) {
   const section = $(sectionElement)
+  const present = block => withPresentation($, sectionElement, block)
 
   const text = section.find('.js-project-module--text .main-text, .project-module-text .main-text').first()
-  if (text.length) return richTextBlock($, text)
+  if (text.length) return present(richTextBlock($, text))
 
   const iframe = section.find('iframe').first().get(0)
-  if (iframe) return videoBlock($, iframe)
+  if (iframe) return present(videoBlock($, iframe))
 
   if (section.find('.js-grid-main, .grid--main').length) {
     const normalImages = section.find('.grid__item-container img').toArray().map(image => imageFromElement($, image, {
@@ -53,11 +56,11 @@ function parseSection($, sectionElement) {
     }))
     const images = uniqueImages([...normalImages, ...scriptedImages($, section)])
     if (!images.length) throw new Error('Behance media collection has no images.')
-    return images.length === 1 ? { type: 'image', image: images[0] } : { type: 'gallery', images }
+    return present(images.length === 1 ? { type: 'image', image: images[0] } : { type: 'gallery', images })
   }
 
   const imageElement = section.find('.js-project-module--image img, .project-module-image img').first().get(0)
-  if (imageElement) return { type: 'image', image: imageFromElement($, imageElement) }
+  if (imageElement) return present({ type: 'image', image: imageFromElement($, imageElement) })
 
   const className = section.find('.project-module').first().attr('class') || section.attr('class') || '(no class)'
   throw new Error(`Unsupported Behance project module: ${className}`)
@@ -101,6 +104,7 @@ export function parseBehance(html, url, options = {}) {
     creators,
     categories,
     blocks,
+    presentation: extractPagePresentation($),
     provider: 'behance',
     url,
     rightsConfirmed: options.rightsConfirmed,

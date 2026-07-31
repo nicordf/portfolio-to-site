@@ -30,6 +30,7 @@ test('imports verified media and writes an atomic standalone project', async () 
       write: true,
       outputDirectory: output,
       credit: true,
+      preserveLayout: true,
     })
     assert.equal(result.counts.images, 1)
     const media = await readdir(join(output, 'media'))
@@ -38,6 +39,8 @@ test('imports verified media and writes an atomic standalone project', async () 
     const html = await readFile(join(output, 'index.html'), 'utf8')
     assert.match(html, /Roadbase/)
     assert.match(html, /\.\/media\//)
+    assert.match(html, /data-layout="source"/)
+    assert.equal(result.layoutMode, 'source')
     const manifest = JSON.parse(await readFile(join(output, 'project.json'), 'utf8'))
     assert.equal(manifest.rights.confirmedByUser, true)
     assert.equal(manifest.media.length, 1)

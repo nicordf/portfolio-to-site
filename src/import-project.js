@@ -63,7 +63,11 @@ export async function importProject(url, options = {}) {
   const preparedErrors = validateProjectDocument(prepared.document)
   if (preparedErrors.length) throw new Error(`Prepared project is invalid:\n- ${preparedErrors.join('\n- ')}`)
 
-  const htmlOutput = renderStandalonePage(prepared.document, { credit: Boolean(options.credit) })
+  const preserveLayout = Boolean(options.preserveLayout)
+  const htmlOutput = renderStandalonePage(prepared.document, {
+    credit: Boolean(options.credit),
+    preserveLayout,
+  })
   const manifest = publicManifest(prepared.document, prepared.entries)
   let outputDirectory = null
   if (options.write) {
@@ -79,6 +83,7 @@ export async function importProject(url, options = {}) {
     manifest,
     counts: countContent(prepared.document.blocks),
     totalBytes: prepared.totalBytes,
+    layoutMode: preserveLayout ? 'source' : 'neutral',
     outputDirectory,
     html: options.write ? undefined : htmlOutput,
   }

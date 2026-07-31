@@ -83,6 +83,7 @@ export function projectContentHash(document) {
     creators: document.creators,
     categories: document.categories,
     blocks: document.blocks,
+    presentation: document.presentation,
     source: {
       provider: document.source.provider,
       url: document.source.url,

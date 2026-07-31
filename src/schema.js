@@ -41,6 +41,7 @@ export function createProjectDocument(input) {
     })).filter(creator => creator.name),
     categories: [...new Set((input.categories || []).map(normalizeWhitespace).filter(Boolean))],
     blocks: input.blocks,
+    ...(input.presentation ? { presentation: input.presentation } : {}),
     source: {
       provider: input.provider,
       url: input.url,
