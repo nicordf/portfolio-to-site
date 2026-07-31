@@ -1,88 +1,41 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-  <defs>
-    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
-      <circle cx="2" cy="2" r="1" fill="#ffffff" opacity=".09"/>
-    </pattern>
-    <radialGradient id="warm" cx="50%" cy="100%" r="70%">
-      <stop offset="0" stop-color="#f26247" stop-opacity=".65"/>
-      <stop offset=".42" stop-color="#db6e3a" stop-opacity=".26"/>
-      <stop offset="1" stop-color="#000000" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="cool" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#8cb8d1" stop-opacity=".22"/>
-      <stop offset=".58" stop-color="#000000" stop-opacity="0"/>
-    </linearGradient>
-    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
-      <feDropShadow dx="0" dy="24" stdDeviation="24" flood-color="#000" flood-opacity=".46"/>
-    </filter>
-  </defs>
+  <rect width="1200" height="630" fill="#f7f4ef"/>
+  <rect x="0" y="0" width="14" height="630" fill="#f26247"/>
 
-  <rect width="1200" height="630" fill="#080808"/>
-  <rect width="1200" height="630" fill="url(#cool)"/>
-  <rect y="240" width="1200" height="390" fill="url(#warm)"/>
-  <rect width="1200" height="630" fill="url(#dots)"/>
-
-  <g transform="translate(48 40)">
+  <g transform="translate(66 58)">
     <rect x="0" y="0" width="26" height="20" rx="4" fill="#ffbe9e"/>
     <rect x="22" y="18" width="26" height="20" rx="4" fill="#ffbe9e" opacity=".65"/>
     <path d="M23 11h9v8" fill="none" stroke="#111113" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-    <text x="65" y="28" font-family="Archivo, Arial, sans-serif" font-size="22" font-weight="800" fill="#f7f4ef">Portfolio to Site</text>
+    <text x="66" y="28" font-family="Archivo, Arial, sans-serif" font-size="22" font-weight="800" fill="#111113">Portfolio to Site</text>
   </g>
-  <text x="1152" y="66" text-anchor="end" font-family="JetBrains Mono, Courier New, monospace" font-size="12" font-weight="700" letter-spacing="1.5" fill="#d4d4d8">FREE · OPEN SOURCE</text>
+  <text x="1134" y="82" text-anchor="end" font-family="JetBrains Mono, Courier New, monospace" font-size="12" font-weight="600" letter-spacing="1" fill="#77777d">A COMPANION TOOL BY ROADBASE</text>
 
-  <text x="600" y="165" text-anchor="middle" font-family="Archivo, Arial, sans-serif" font-size="72" font-weight="800" letter-spacing="-4.2" fill="#f7f4ef">Turn one portfolio project</text>
-  <text x="600" y="237" text-anchor="middle" font-family="Georgia, PT Serif, serif" font-size="72" font-style="italic" font-weight="400" letter-spacing="-3.5" fill="#f7f4ef">into a folder you can review.</text>
-  <text x="600" y="280" text-anchor="middle" font-family="Archivo, Arial, sans-serif" font-size="20" fill="#d4d4d8">Inspect first. Confirm your rights. Create local files only when you are ready.</text>
+  <line x1="66" y1="126" x2="1134" y2="126" stroke="#111113" stroke-opacity=".14"/>
 
-  <g transform="translate(138 319)" filter="url(#shadow)">
-    <rect width="924" height="260" rx="12" fill="#fbfaf6"/>
-    <rect width="924" height="42" rx="12" fill="#ffffff"/>
-    <rect y="32" width="924" height="10" fill="#ffffff"/>
-    <line x1="0" y1="42" x2="924" y2="42" stroke="#e4e4e7"/>
-    <circle cx="22" cy="21" r="4" fill="#f26247"/>
-    <circle cx="38" cy="21" r="4" fill="#f8a8b1"/>
-    <circle cx="54" cy="21" r="4" fill="#2fb5b2"/>
-    <text x="462" y="26" text-anchor="middle" font-family="JetBrains Mono, Courier New, monospace" font-size="10" fill="#71717a">IMPORT PREVIEW · DRY RUN</text>
+  <text x="66" y="235" font-family="Archivo, Arial, sans-serif" font-size="67" font-weight="800" letter-spacing="-3" fill="#111113">Bring one portfolio project</text>
+  <text x="66" y="308" font-family="Georgia, PT Serif, serif" font-size="67" font-style="italic" fill="#111113">into your own site.</text>
+  <text x="68" y="362" font-family="Archivo, Arial, sans-serif" font-size="21" fill="#626268">Inspect one public project, then create local files you can review and adapt.</text>
 
-    <g transform="translate(30 65)">
-      <text x="0" y="11" font-family="JetBrains Mono, Courier New, monospace" font-size="9" font-weight="700" letter-spacing="1" fill="#71717a">PUBLIC PROJECT URL</text>
-      <rect x="0" y="23" width="500" height="45" fill="#ffffff" stroke="#d4d4d8"/>
-      <text x="16" y="51" font-family="JetBrains Mono, Courier New, monospace" font-size="12" fill="#52525b">behance.net/gallery/your-project</text>
-      <rect x="388" y="78" width="112" height="34" fill="#f26247"/>
-      <text x="444" y="100" text-anchor="middle" font-family="Archivo, Arial, sans-serif" font-size="12" font-weight="800" fill="#09090b">INSPECT</text>
-
-      <g transform="translate(0 133)">
-        <rect width="158" height="52" fill="#ffffff" stroke="#e4e4e7"/>
-        <circle cx="22" cy="26" r="9" fill="#d9f3ee"/>
-        <path d="m17 26 4 4 7-8" fill="none" stroke="#188a7e" stroke-width="2" stroke-linecap="round"/>
-        <text x="40" y="23" font-family="Archivo, Arial, sans-serif" font-size="10" font-weight="700" fill="#09090b">Project found</text>
-        <text x="40" y="38" font-family="JetBrains Mono, Courier New, monospace" font-size="8" fill="#71717a">READY</text>
-      </g>
-      <g transform="translate(171 133)">
-        <rect width="158" height="52" fill="#ffffff" stroke="#e4e4e7"/>
-        <circle cx="22" cy="26" r="9" fill="#d9f3ee"/>
-        <path d="m17 26 4 4 7-8" fill="none" stroke="#188a7e" stroke-width="2" stroke-linecap="round"/>
-        <text x="40" y="23" font-family="Archivo, Arial, sans-serif" font-size="10" font-weight="700" fill="#09090b">Dry run ready</text>
-        <text x="40" y="38" font-family="JetBrains Mono, Courier New, monospace" font-size="8" fill="#71717a">REVIEW</text>
-      </g>
-      <g transform="translate(342 133)">
-        <rect width="158" height="52" fill="#fff7f3" stroke="#f26247"/>
-        <text x="18" y="23" font-family="Archivo, Arial, sans-serif" font-size="10" font-weight="700" fill="#09090b">Confirm rights</text>
-        <text x="18" y="38" font-family="JetBrains Mono, Courier New, monospace" font-size="8" fill="#db4f3b">YOUR DECISION</text>
-      </g>
-    </g>
-
-    <g transform="translate(565 65)">
-      <text x="0" y="11" font-family="JetBrains Mono, Courier New, monospace" font-size="9" font-weight="700" letter-spacing="1" fill="#71717a">LOCAL OUTPUT</text>
-      <line x1="0" y1="29" x2="310" y2="29" stroke="#e4e4e7"/>
-      <text x="0" y="54" font-family="JetBrains Mono, Courier New, monospace" font-size="12" font-weight="700" fill="#09090b">selected-project/</text>
-      <text x="18" y="83" font-family="JetBrains Mono, Courier New, monospace" font-size="11" fill="#52525b">├─ project.json</text>
-      <text x="18" y="108" font-family="JetBrains Mono, Courier New, monospace" font-size="11" fill="#52525b">├─ index.html</text>
-      <text x="18" y="133" font-family="JetBrains Mono, Courier New, monospace" font-size="11" fill="#52525b">└─ media/</text>
-      <rect x="0" y="154" width="310" height="31" fill="#09090b"/>
-      <text x="155" y="174" text-anchor="middle" font-family="JetBrains Mono, Courier New, monospace" font-size="9" font-weight="700" fill="#f7f4ef">FILES STAY ON YOUR MACHINE</text>
-    </g>
+  <g transform="translate(66 432)">
+    <rect width="625" height="112" fill="#111113"/>
+    <text x="24" y="31" font-family="JetBrains Mono, Courier New, monospace" font-size="10" font-weight="600" fill="#ffbe9e">LOCAL OUTPUT</text>
+    <text x="24" y="67" font-family="JetBrains Mono, Courier New, monospace" font-size="15" fill="#f7f4ef">project.json</text>
+    <text x="209" y="67" font-family="JetBrains Mono, Courier New, monospace" font-size="15" fill="#f7f4ef">index.html</text>
+    <text x="377" y="67" font-family="JetBrains Mono, Courier New, monospace" font-size="15" fill="#f7f4ef">media/</text>
+    <text x="24" y="91" font-family="JetBrains Mono, Courier New, monospace" font-size="10" fill="#a8a8ae">FREE · MIT LICENSED · NODE 20+</text>
   </g>
 
-  <rect x="0" y="608" width="1200" height="22" fill="#f26247"/>
+  <g transform="translate(778 432)">
+    <text x="0" y="18" font-family="JetBrains Mono, Courier New, monospace" font-size="11" font-weight="600" fill="#d95039">01</text>
+    <text x="42" y="18" font-family="Archivo, Arial, sans-serif" font-size="15" font-weight="700" fill="#111113">Inspect</text>
+    <line x1="0" y1="36" x2="356" y2="36" stroke="#111113" stroke-opacity=".14"/>
+    <text x="0" y="68" font-family="JetBrains Mono, Courier New, monospace" font-size="11" font-weight="600" fill="#d95039">02</text>
+    <text x="42" y="68" font-family="Archivo, Arial, sans-serif" font-size="15" font-weight="700" fill="#111113">Confirm rights</text>
+    <line x1="0" y1="86" x2="356" y2="86" stroke="#111113" stroke-opacity=".14"/>
+    <text x="0" y="118" font-family="JetBrains Mono, Courier New, monospace" font-size="11" font-weight="600" fill="#d95039">03</text>
+    <text x="42" y="118" font-family="Archivo, Arial, sans-serif" font-size="15" font-weight="700" fill="#111113">Import</text>
+  </g>
+
+  <line x1="66" y1="584" x2="1134" y2="584" stroke="#111113" stroke-opacity=".14"/>
+  <text x="66" y="612" font-family="JetBrains Mono, Courier New, monospace" font-size="10" font-weight="600" fill="#77777d">NICORDF.GITHUB.IO/PORTFOLIO-TO-SITE</text>
 </svg>
